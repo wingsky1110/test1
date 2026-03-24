@@ -1,0 +1,5 @@
+{
+  "name": "Caregiver Health Tracker",
+  "description": "A professional health monitoring dashboard for caregivers to track vitals and medication for multiple patients with automated anomaly detection.",
+  "requestFramePermissions": []
+}

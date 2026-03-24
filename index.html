@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>看護健康紀錄系統 - 專業版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* 隱藏平台注入 UI */
+        div[class*="canvas"]:not(#root *), 
+        div[class*="gemini"]:not(#root *), 
+        div[id*="canvas"]:not(#root *), 
+        footer:not(#root *), 
+        .fixed.bottom-0.right-0:not(nav):not(#root *),
+        [aria-label*="report"]:not(#root *) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            height: 0 !important;
+            width: 0 !important;
+            z-index: -1 !important;
+        }
+
+        /* 背景閃爍 - 用於頂部警告條 */
+        @keyframes flash-bg {
+            0%, 100% { background-color: #fff7f7; }
+            50% { background-color: #fee2e2; }
+        }
+        .animate-flash-bg {
+            animation: flash-bg 1.5s ease-in-out infinite;
+        }
+
+        /* 文字警示閃爍 - 用於異常數值 */
+        @keyframes pulse-red-text {
+            0%, 100% { color: #ef4444; transform: scale(1); }
+            50% { color: #991b1b; transform: scale(1.08); }
+        }
+        .animate-pulse-red {
+            display: inline-block;
+            animation: pulse-red-text 0.8s ease-in-out infinite;
+            font-weight: 900 !important;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
